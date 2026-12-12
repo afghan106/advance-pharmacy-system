@@ -1,0 +1,126 @@
+/* ============================================================
+   Advance Pharmacy styles.
+   All colors are CSS variables: light values live in :root,
+   dark values in [data-theme="dark"]. The theme switcher only
+   changes the data-theme attribute on <html> - every page then
+   recolors itself. Charts use the same variables (var(--accent)
+   etc.), so they also work in dark mode.
+   ============================================================ */
+:root {
+  --bg: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --row-border: #e2e8f0;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-text: #0f172a;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #e2e8f0;
+  --sidebar-sub: #94a3b8;
+  --sidebar-nav: #cbd5e1;
+  --sidebar-hover: #1e293b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --secondary-bg: #e2e8f0;
+  --secondary-text: #0f172a;
+  --danger: #dc2626;
+  --err-bg: #fef2f2;  --err-text: #b91c1c;  --err-border: #fecaca;
+  --ok-bg: #f0fdf4;   --ok-text: #15803d;   --ok-border: #bbf7d0;
+  --warn-bg: #fffbeb; --warn-text: #b45309; --warn-border: #fde68a;
+  --tag-bg: #dbeafe;  --tag-text: #1d4ed8;
+  --tag-off-bg: #fee2e2; --tag-off-text: #b91c1c;
+  --lock: #b45309;
+  --bar-track: #e2e8f0;
+}
+[data-theme="dark"] {
+  --bg: #020617;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+  --row-border: #1e293b;
+  --input-bg: #1e293b;
+  --input-border: #334155;
+  --input-text: #e2e8f0;
+  --sidebar-bg: #0b1220;
+  --sidebar-text: #e2e8f0;
+  --sidebar-sub: #94a3b8;
+  --sidebar-nav: #cbd5e1;
+  --sidebar-hover: #1e293b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --secondary-bg: #1e293b;
+  --secondary-text: #e2e8f0;
+  --danger: #ef4444;
+  --err-bg: #450a0a;  --err-text: #fca5a5;  --err-border: #7f1d1d;
+  --ok-bg: #052e16;   --ok-text: #86efac;   --ok-border: #14532d;
+  --warn-bg: #451a03; --warn-text: #fcd34d; --warn-border: #78350f;
+  --tag-bg: #1e3a8a;  --tag-text: #bfdbfe;
+  --tag-off-bg: #7f1d1d; --tag-off-text: #fecaca;
+  --lock: #fbbf24;
+  --bar-track: #1e293b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--accent); }
+.layout { display: flex; min-height: 100vh; }
+.sidebar { width: 220px; background: var(--sidebar-bg); color: var(--sidebar-text); padding: 18px 12px; flex-shrink: 0; }
+.sidebar h1 { font-size: 17px; margin: 0 8px 4px; }
+.sidebar .sub { font-size: 12px; color: var(--sidebar-sub); margin: 0 8px 14px; }
+.sidebar button.nav { display: block; width: 100%; text-align: start; background: none; border: 0; color: var(--sidebar-nav); padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.sidebar button.nav:hover { background: var(--sidebar-hover); }
+.sidebar button.nav.active { background: var(--accent); color: #fff; }
+.sidebar .lock { font-size: 11px; color: var(--lock); margin-inline-start: 6px; }
+.main { flex: 1; padding: 22px; overflow-x: auto; min-width: 0; }
+.card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.metric { font-size: 26px; font-weight: 700; }
+.label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: start; padding: 8px; border-bottom: 1px solid var(--row-border); }
+input, select, textarea { padding: 8px; border: 1px solid var(--input-border); border-radius: 8px; font-size: 14px; background: var(--input-bg); color: var(--input-text); }
+form.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+button.btn { background: var(--accent); color: #fff; border: 0; padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+button.btn:hover { background: var(--accent-hover); }
+button.btn.secondary { background: var(--secondary-bg); color: var(--secondary-text); }
+button.btn.danger { background: var(--danger); }
+button.btn:disabled { opacity: .5; cursor: default; }
+.err { background: var(--err-bg); color: var(--err-text); border: 1px solid var(--err-border); padding: 10px; border-radius: 8px; margin: 10px 0; }
+.ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); padding: 10px; border-radius: 8px; margin: 10px 0; }
+.warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); padding: 10px; border-radius: 8px; margin: 10px 0; }
+.center { max-width: 420px; margin: 60px auto; }
+h2 { margin-top: 0; }
+.tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); border-radius: 999px; padding: 2px 9px; font-size: 12px; margin-inline-end: 6px; }
+.tag.off { background: var(--tag-off-bg); color: var(--tag-off-text); }
+.hint { font-size: 13px; color: var(--muted); }
+tr.row-warn { background: var(--warn-bg); }
+.search-big { width: 100%; font-size: 17px; padding: 12px; margin-bottom: 10px; }
+
+/* Language + theme switchers */
+.switchers { display: flex; align-items: center; gap: 8px; margin: 0 8px 14px; }
+.lang-switch { display: flex; border: 1px solid var(--input-border); border-radius: 8px; overflow: hidden; }
+.lang-switch button { background: transparent; color: var(--sidebar-nav); border: 0; padding: 5px 10px; cursor: pointer; font-size: 13px; }
+.lang-switch button.on { background: var(--accent); color: #fff; }
+.theme-btn { background: transparent; border: 1px solid var(--input-border); border-radius: 8px; padding: 4px 9px; cursor: pointer; font-size: 14px; }
+.switchers-float { display: flex; justify-content: flex-end; padding: 12px 16px 0; }
+.switchers-float .lang-switch button { color: var(--text); }
+.switchers-float .lang-switch button.on { color: #fff; }
+
+/* POS search results */
+.pos-results { max-height: 430px; overflow-y: auto; }
+.pos-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%;
+  background: none; border: 0; border-bottom: 1px solid var(--row-border); padding: 9px 6px;
+  cursor: pointer; text-align: start; color: var(--text); font-size: 14px; }
+.pos-item:hover { background: var(--bar-track); }
+.pos-item:disabled { opacity: .55; cursor: default; }
+.pos-item small { color: var(--muted); display: block; }
+
+/* Dashboard charts (plain SVG + CSS bars, colors from variables) */
+.chart { width: 100%; height: auto; display: block; }
+.topbar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 14px; }
+.topbar-name { width: 150px; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-track { flex: 1; background: var(--bar-track); border-radius: 6px; height: 18px; overflow: hidden; }
+.topbar-fill { background: var(--accent); height: 100%; border-radius: 6px; }

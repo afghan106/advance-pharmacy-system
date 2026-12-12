@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advance Pharmacy</title>
+  <script>
+    // Apply the saved theme + language BEFORE the app paints, so the
+    // user does not see a flash of the wrong theme/direction.
+    try {
+      var th = localStorage.getItem('ap-theme');
+      if (th) document.documentElement.dataset.theme = th;
+      if (localStorage.getItem('ap-lang') === 'ps') {
+        document.documentElement.lang = 'ps';
+        document.documentElement.dir = 'rtl';
+      }
+    } catch (e) { /* localStorage may be unavailable - defaults are fine */ }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

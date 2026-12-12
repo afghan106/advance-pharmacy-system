@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2"},"description":"Reference cloud sync server for Advance Pharmacy","name":"advance-pharmacy-cloud-server","scripts":{"start":"node server.js"},"version":"1.0.0"}

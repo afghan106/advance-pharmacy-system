@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Advance Pharmacy — License Creator</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:24px; }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:14px; padding:20px; max-width:640px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 4px; } p.sub { color:#94a3b8; margin:0 0 16px; font-size:13px; }
+  label { display:block; font-size:13px; margin:12px 0 4px; color:#cbd5e1; }
+  input, select { width:100%; box-sizing:border-box; padding:9px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#e2e8f0; }
+  .row { display:flex; gap:16px; } .row > div { flex:1; }
+  .feat { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:14px; }
+  .feat input { width:auto; }
+  button { margin-top:18px; width:100%; padding:11px; border:0; border-radius:9px; background:#2563eb; color:#fff; font-size:15px; cursor:pointer; }
+  button:hover { background:#1d4ed8; }
+  textarea { width:100%; box-sizing:border-box; margin-top:10px; padding:10px; border-radius:8px; border:1px solid #475569; background:#020617; color:#a5f3fc; font-size:12px; }
+  .warn { color:#fbbf24; font-size:12px; margin-top:14px; }
+  .err { color:#f87171; font-size:13px; margin-top:10px; }
+  .ok { color:#4ade80; font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>&#128273; License Creator</h1>
+  <p class="sub">Developer only. The customer sends you their activation request code (or their Hardware ID) from their app - the fields below fill in automatically. Then choose the plan and paid options and send them the key.</p>
+
+  <label>Customer activation request code (paste it - fastest way)</label>
+  <textarea id="req" rows="3" placeholder="AP-REQ.… (the customer copies this from the License page of their app)"></textarea>
+  <button id="readReq" type="button">Read request - fill customer + Hardware ID automatically</button>
+  <div id="reqMsg"></div>
+
+  <label>Customer name</label>
+  <input id="name" placeholder="e.g. City Pharmacy">
+
+  <label>Customer Hardware ID</label>
+  <input id="hwid" placeholder="e.g. 1A2B-3C4D-5E6F-7788-99AA-BBCC">
+  <p class="sub" id="detected" style="margin-top:6px"></p>
+  <button id="useDetected" type="button" style="margin-top:6px">Use this computer's Hardware ID</button>
+
+  <div class="row">
+    <div>
+      <label>Plan</label>
+      <select id="plan">
+        <option value="trial">Trial (14 days)</option>
+        <option value="standard" selected>Standard (1 year)</option>
+        <option value="lifetime">Lifetime (never expires)</option>
+        <option value="branch">Branch (1 year, extra computer)</option>
+      </select>
+    </div>
+    <div>
+      <label>Custom days (optional)</label>
+      <input id="days" type="number" min="1" placeholder="Plan default">
+    </div>
+  </div>
+
+  <label>Paid options (features in the license)</label>
+  <div class="feat"><input type="checkbox" id="featScanner"> <span>Barcode / QR code scanner</span></div>
+  <div class="feat"><input type="checkbox" id="featSync"> <span>Cloud database synchronization</span></div>
+
+  <button id="go">Generate license key</button>
+  <div id="msg"></div>
+
+  <label>License key - copy and send to the customer</label>
+  <textarea id="out" rows="6" readonly placeholder="The key will appear here"></textarea>
+  <button id="copy" type="button">Copy key</button>
+
+  <p class="warn">Warning: Keep this app and the keys folder private. Whoever has the private key can create licenses for free.</p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
